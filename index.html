@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<title>Protocol 13 — модификация для People Playground</title>
+<meta name="description" content="Protocol 13 — фанатский мод для People Playground с собственной ARG. Исследуйте лабораторию, узнайте о разработке и следите за обновлениями.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<noscript><style>
+.tools,.hud,.rail,nav,#environment{display:none}
+header{background:#070c09}
+section{background:linear-gradient(90deg,#050806f5 15%,#050806ba 44%,transparent 80%),var(--scene) 71% center/cover}
+section:nth-child(even){background:linear-gradient(270deg,#050806f5 15%,#050806ba 44%,transparent 80%),var(--scene) 27% center/cover}
+#overview{--scene:url(assets/d0.webp)}#features{--scene:url(assets/d1-0.webp)}#development{--scene:url(assets/d2.webp)}#updates{--scene:url(assets/d3.webp)}
+@media(max-aspect-ratio:1/1){
+ section,section:nth-child(even){background:linear-gradient(transparent 25%,#060907ed 51%),var(--scene) center top/cover}
+ #overview{--scene:url(assets/m0.webp)}#features{--scene:url(assets/m1-0.webp)}#development{--scene:url(assets/m2.webp)}#updates{--scene:url(assets/m3.webp)}
+}
+</style></noscript>
+</head>
+<body>
+<a href="#overview" class="skip">К содержанию</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M4 12l8 8 8-8"/></symbol>
+
+<symbol id="settings" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</svg>
+<div id="environment" aria-hidden="true"><div class="stills"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header>
+ <a class="brand" href="#overview" aria-label="Protocol 13 — к началу"><img src="assets/mark.svg" alt="" width="39" height="39"><span>PROTOCOL <b>13</b></span></a>
+ <nav id="nav" aria-label="Разделы">
+ <a href="#overview" aria-current="location">Обзор</a><a href="#features">Особенности</a><a href="#development">Разработка</a><a href="#updates">Обновления</a>
+ </nav>
+ <div class="tools">
+ <button id="audio" aria-label="Звук лаборатории" title="Звук лаборатории" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2Z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+ <button id="options" aria-label="Настройки отображения" aria-expanded="false" aria-controls="panel" title="Настройки отображения"><svg><use href="#settings"/></svg></button>
+ <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><path d="M2 7h20M2 16h20"/></svg></button>
+ </div>
+ <aside id="panel" aria-label="Настройки отображения" hidden>
+ <div>Настройки <button id="dismiss" aria-label="Закрыть настройки"><svg><use href="#close"/></svg></button></div>
+ <label>Меньше движения <input id="reduced" type="checkbox" role="switch"></label>
+ <label>Облегчённый режим <input id="lite" type="checkbox" role="switch"></label>
+ <small id="reason">В облегчённом режиме используются кадры лаборатории без WebGL.</small>
+ </aside>
+</header>
+<main>
+ <section id="overview" aria-labelledby="name">
+ <div class="copy">
+ <div class="tag"><i></i>В разработке</div>
+ <h1 id="name">PROTOCOL <span>13</span></h1>
+ <p>Фанатская модификация для <strong lang="en">People&nbsp;Playground</strong> с&nbsp;собственной ARG и историей подземной лаборатории.</p>
+ <a class="action" href="#features">Исследовать <svg><use href="#down"/></svg></a>
+ </div>
+ </section>
+ <section id="features" aria-labelledby="f-title">
+ <div class="copy">
+ <div class="tag stripes">Особенности</div>
+ <h2 id="f-title">Внутри мода</h2>
+ <div class="features">
+ <details open name="parts"><summary><em>01</em>Лаборатория</summary>
+ <p>У каждого отсека своё назначение. Присмотритесь к обстановке и попробуйте представить, какие опыты здесь проводили.</p></details>
+ <details name="parts"><summary><em>02</em>Физика песочницы</summary>
+ <p>Меняйте условия опыта и наблюдайте за реакцией объектов. Привычные инструменты People&nbsp;Playground помогут проверить ваши догадки.</p></details>
+ <details name="parts"><summary><em>03</em>Собственная ARG</summary>
+ <p>История лаборатории продолжается в игре в альтернативной реальности. Сопоставляйте наблюдения и обсуждайте версии с другими игроками.</p></details>
+ </div>
+ </div>
+ </section>
+ <section id="development" aria-labelledby="dev-title">
+ <div class="copy">
+ <div class="tag stripes">Разработка</div>
+ <h2 id="dev-title">Доступ закрыт</h2>
+ <p>Protocol 13 в разработке. Публичной сборки пока нет. Когда она выйдет, ссылка и инструкция по установке появятся здесь.</p>
+ <dl><div><dt>Состояние</dt><dd><i></i>В разработке</dd></div><div><dt>Дата выхода</dt><dd>Не объявлена</dd></div></dl>
+ <a class="next" href="#updates">К журналу <svg><use href="#down"/></svg></a>
+ </div>
+ </section>
+ <section id="updates" aria-labelledby="u-title">
+ <div class="copy">
+ <div class="tag stripes">Обновления</div>
+ <h2 id="u-title">Журнал проекта</h2>
+ <div class="log">
+ <!-- При публикации замените пустое состояние на записи от новых к старым. -->
+ <div class="mono">[ 00 ] &nbsp; Записей пока нет</div>
+ <p>Здесь появятся новости разработки, описания изменений и заметки к выпускам Protocol 13.</p>
+ </div>
+ <a href="#overview" class="next up">К началу <svg><use href="#down"/></svg></a>
+ <footer>© Protocol 13 · Неофициальный фанатский проект</footer>
+ </div>
+ </section>
+</main>
+<div class="rail" role="navigation" aria-label="Навигация по сценам"><a href="#overview" aria-label="Обзор" aria-current="location"></a><a href="#features" aria-label="Особенности"></a><a href="#development" aria-label="Разработка"></a><a href="#updates" aria-label="Обновления"></a></div>
+<div class="hud">
+ <a id="scroll" href="#features"><svg viewBox="0 0 20 30"><rect x="2" y="2" width="16" height="26" rx="8"/><path d="M10 8v5"/></svg><span>Листайте вниз</span></a>
+ <div class="camera" aria-hidden="true"><i></i><span id="cam">CAM 01</span> <b></b> <span id="place">Криокамера</span></div>
+</div>
+</body>
+</html>
