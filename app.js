@@ -59,7 +59,7 @@ function update(){
  const foot=y+innerHeight-Math.max(58,innerHeight*.09);
  const overlaps=bounds.some(([top,bottom])=>top<y+innerHeight&&bottom>foot);
  $('.hud').classList.toggle('obscured',overlaps);
- fx?.seek(reduced.checked?i:pos,part,reduced.checked);
+ fx?.seek(reduced.checked?i:pos,part,reduced.checked,wheelFrame!==0);
 }
 function measure(){
  positions=sections.map(s=>s.offsetTop);
@@ -81,6 +81,7 @@ function fallback(){
 }
 function configure(){
  root.classList.toggle('reduce',reduced.checked);
+ configureWheel();
  if(lite.checked) image();
  fx?.pause(lite.checked);
  if(!lite.checked&&!fx&&!loading&&!failed){
@@ -102,6 +103,58 @@ function configure(){
  }
  update();
 }
+// Smooth only vertical desktop wheel input. Native scrollY remains the
+// single source of truth for the camera, navigation and keyboard controls.
+const desktop=matchMedia('(hover: hover) and (pointer: fine)');
+let wheelFrame=0, destination=0, position=0, lastTime=0, written=0;
+function stopWheel(){
+ if(wheelFrame)cancelAnimationFrame(wheelFrame);
+ wheelFrame=0;
+}
+function advanceWheel(now){
+ wheelFrame=0;
+ // A scrollbar drag, focus jump or browser navigation takes precedence.
+ if(Math.abs(scrollY-written)>1)return;
+ const dt=lastTime?Math.min(72,now-lastTime):16;
+ lastTime=now;
+ position+=(destination-position)*(1-Math.exp(-dt/92));
+ if(Math.abs(destination-position)<.5)position=destination;
+ scrollTo({top:position,behavior:'instant'});
+ written=scrollY;
+ if(position!==destination)wheelFrame=requestAnimationFrame(advanceWheel);
+}
+function onWheel(e){
+ if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
+    !e.deltaY||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||e.target.closest?.('#panel,nav.open')){
+  stopWheel();
+  return;
+ }
+ const unit=e.deltaMode===1?parseFloat(getComputedStyle(root).fontSize):e.deltaMode===2?innerHeight:1;
+ const delta=e.deltaY*unit;
+ const limit=Math.max(0,root.scrollHeight-root.clientHeight);
+ // Drop the remaining travel immediately on reversal.
+ if(!wheelFrame||Math.abs(scrollY-written)>1||delta*(destination-position)<0){
+  stopWheel();
+  destination=position=written=scrollY;
+  lastTime=0;
+ }
+ destination=Math.max(0,Math.min(limit,destination+delta));
+ if(destination===position)return;
+ e.preventDefault();
+ if(!wheelFrame)wheelFrame=requestAnimationFrame(advanceWheel);
+}
+function configureWheel(){
+ stopWheel();
+ removeEventListener('wheel',onWheel);
+ if(desktop.matches&&!media.matches&&!reduced.checked){
+  addEventListener('wheel',onWheel,{passive:false});
+ }
+}
+desktop.addEventListener('change',configureWheel);
+for(const name of ['keydown','pointerdown','touchstart','click','resize','hashchange','popstate','blur','pagehide']){
+ addEventListener(name,stopWheel,{capture:true,passive:true});
+}
+document.addEventListener('visibilitychange',stopWheel);
 measure();configure();
 if('ResizeObserver' in window){
  const observer=new ResizeObserver(measure);

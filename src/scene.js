@@ -410,9 +410,10 @@ addEventListener('pointermove',ev=>{
  if(ev.pointerType==='mouse'){tx=ev.clientX/width*2-1;ty=ev.clientY/height*2-1}
 },{passive:true});
 env.appendChild(canvas);
-return {resize,seek(p,part,low){
+return {resize,seek(p,part,low,wheelActive){
  target=p;
- if(!previous||reduce||low)progress=p;
+ // Wheel motion is already eased on the page. Avoid a second lag in 3D.
+ if(!previous||reduce||low||wheelActive)progress=p;
  reduce=low;mainScreen.material.map=screens[part];schedule()
 },pause(flag){
  paused=flag;canvas.hidden=flag;
